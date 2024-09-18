@@ -42,3 +42,8 @@ jobs:
         run: npm install
       - name: Start
         run: npm start
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
