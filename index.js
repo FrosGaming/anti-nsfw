@@ -62,7 +62,7 @@ app.get("/", async (req, res) => {
 	const url = req.query.url;
 	if (!url) {
 
-		return res.status(400).json({
+		return res.status(200).json({
 			status: 400,
 			message: "Invalid URL."
 		});
