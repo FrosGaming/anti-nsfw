@@ -59,45 +59,6 @@ async function processImage(url) {
 }
 
 app.get("/", async (req, res) => {
-	const ip = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || req.headers['x-client-ip'] || req.headers['fwd'];
-
-	const html = `
-	  <html>
-		<head>
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
-		<title>nsfwjs-api</title>
-		</head>
-		<body>
-		  <h1>使用方法：</h1>
-		  <p>GET /rating?url=图片地址</p>
-		  <h2>返回值：</h2>
-
-		  <code>
-			{
-			  Drawing: 0.000001,
-			  Hentai: 0.000001,
-			  Neutral: 0.000001,
-			  Porn: 0.000001,
-			  Sexy: 0.000001,
-			  status: 200,
-			  rating: 1,
-			  url: "图片地址"
-			}
-			</code>
-
-		  <p>${ip}</p>
-		</body>
-	  </html>
-	`;
-
-	res.status(200).send(html);
-});
-
-
-
-app.get("/rating", async (req, res) => {
 	const url = req.query.url;
 	if (!url) {
 
@@ -111,7 +72,6 @@ app.get("/rating", async (req, res) => {
 		let rating = await processImage(url);
 		rating.url = url;
 		rating.status = 200
-		console.log(rating.Porn + rating.Hentai + rating.Sexy);
 		const rate = rating.Porn + rating.Hentai + rating.Sexy
 		if (rating.Porn > 0.4 || rate > 0.8) {
 			rating.rating_index = 3;
@@ -124,7 +84,6 @@ app.get("/rating", async (req, res) => {
 		res.status(200).json(rating);
 
 	} catch (err) {
-		console.error(err);
 		return res.status(500).json({
 			status: 500,
 			message: "Error occurred while processing the image."
