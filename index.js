@@ -49,7 +49,7 @@ app.get("/", async (req, res) => {
 		if (rating.Porn > 0.3 || rate > 0.6) {
 			rating.label = "detect";
 		} else {
-			rating.label = "non_detect;
+			rating.label = "non_detect";
 		}
 
 		res.status(200).json(rating);
