@@ -46,12 +46,10 @@ app.get("/", async (req, res) => {
 		let rating = await processImage(url);
 		rating.status = 200
 		const rate = rating.Porn + rating.Hentai + rating.Sexy
-		if (rating.Porn > 0.4 || rate > 0.8) {
-			rating.rating_index = 3;
-		} else if ((rating.Sexy > 1 && rating.Sexy < 0.6 && rating.Porn > 0.1 && rating.Porn < 0.4) || rate > 0.2) {
-			rating.rating_index = 2;
+		if (rating.Porn > 0.3 || rate > 0.6) {
+			rating.label = "detect";
 		} else {
-			rating.rating_index = 1;
+			rating.label = "non_detect;
 		}
 
 		res.status(200).json(rating);
