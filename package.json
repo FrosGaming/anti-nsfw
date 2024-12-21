@@ -1,7 +1,7 @@
 {
-	"name": "nsfw-api",
+	"name": "anti-nsfw",
 	"version": "1.0.0",
-	"description": "nsfw-api",
+	"description": "Anti Nsfw",
 	"main": "index.js",
 	"type": "module",
 	"scripts": {
@@ -10,26 +10,22 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/x-dr/nsfw-api.git"
+		"url": "git+https://github.com/FrosGaming/anti-nsfw.git"
 	},
 	"keywords": [
 		"nsfwjs",
 		"nsfw-api"
 	],
-	"author": "x-dr",
+	"author": "FrosGaming",
 	"license": "MIT",
 	"dependencies": {
-		"@tensorflow/tfjs-node": "^4.10.0",
-		"axios": "^1.4.0",
-		"express": "^4.18.2",
+		"@tensorflow/tfjs-node": "^4.22.0",
+		"axios": "^1.7.9",
+		"express": "^4.21.2",
 		"nsfwjs": "^2.4.2",
 		"sharp": "^0.32.5"
 	},
 	"devDependencies": {
 		"nodemon": "^3.0.1"
-	},
-	"bugs": {
-		"url": "https://github.com/x-dr/nsfw-api/issues"
-	},
-	"homepage": "https://github.com/x-dr/nsfw-api#readme"
+	}
 }
