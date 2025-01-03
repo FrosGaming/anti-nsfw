@@ -27,7 +27,6 @@ async function processImage(url) {
 			return rating
 
 	} catch (err) {
-		console.error(err);
 		throw new Error("Error occurred while processing the image.");
 	}
 }
