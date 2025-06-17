@@ -48,7 +48,7 @@ app.get("/", async (req, res) => {
 		if (rating.Porn > 0.4 || rate > 0.7) {
 			rating.isNsfw = true;
 		} else {
-			rating.label = false;
+			rating.isNsfw = false;
 		}
 
 		res.status(200).json(rating);
