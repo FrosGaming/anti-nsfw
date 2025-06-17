@@ -46,9 +46,9 @@ app.get("/", async (req, res) => {
 		rating.status = 200
 		const rate = rating.Porn + rating.Hentai + rating.Sexy
 		if (rating.Porn > 0.4 || rate > 0.7) {
-			rating.label = "detect";
+			rating.isNsfw = true;
 		} else {
-			rating.label = "non_detect";
+			rating.label = false;
 		}
 
 		res.status(200).json(rating);
