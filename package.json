@@ -1,6 +1,6 @@
 {
 	"name": "anti-nsfw",
-	"version": "1.0.0",
+	"version": "1.0.2",
 	"description": "Anti Nsfw",
 	"main": "index.js",
 	"type": "module",
@@ -19,13 +19,10 @@
 	"author": "FrosGaming",
 	"license": "MIT",
 	"dependencies": {
-		"@tensorflow/tfjs-node": "^4.22.0",
-		"axios": "^1.7.9",
-		"express": "^4.21.2",
-		"nsfwjs": "^2.4.2",
-		"sharp": "^0.32.5"
-	},
-	"devDependencies": {
-		"nodemon": "^3.0.1"
+		"@tensorflow/tfjs-node": "latest",
+		"axios": "latest",
+		"express": "latest",
+		"nsfwjs": "latest",
+		"sharp": "latest"
 	}
 }
