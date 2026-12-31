@@ -1,1 +1,1 @@
-Credit: https://github.com/x-dr/nsfw-api.git
+Credit: https://github.com/x-dr/nsfw-api
